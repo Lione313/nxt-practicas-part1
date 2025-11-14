@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+BooksList – Proyecto Next.js con Consumo de API
 
-## Getting Started
+Este proyecto es una aplicación básica construida con Next.js 14 y TypeScript, cuyo objetivo es mostrar una lista de libros obtenidos desde una API pública (Gutendex). El componente principal se encarga de consumir la API, manejar estados de carga y error, y mostrar los títulos junto con el primer autor disponible.
 
-First, run the development server:
+Objetivo del proyecto
 
-```bash
+Consumir un endpoint público usando fetch.
+
+Mostrar los 10 primeros libros devueltos por la API.
+
+Usar TypeScript para tipar la estructura de datos (Book, Author).
+
+Implementar manejo de estados:
+
+loading
+
+error
+
+data
+
+Aplicar una estructura básica limpia usando Next.js y componentes.
+
+Estructura del proyecto
+src/
+  app/
+    global.css
+    layout.tsx
+    page.tsx
+    components/
+      BooksList.tsx
+  hooks/
+    useBooks.ts
+  interfaces/
+    Book.ts
+    Author.ts
+
+API utilizada
+
+Endpoint consumido:
+
+https://gutendex.com/books/?page=1&page_size=10
+
+
+La API retorna una colección de libros dentro de la propiedad results.
+Cada libro contiene, entre otros datos:
+
+id
+
+title
+
+authors[]
+
+Funcionamiento del componente
+
+El componente BooksList realiza lo siguiente:
+
+Llama al hook personalizado useBooks.
+
+El hook ejecuta la petición a la API.
+
+Retorna:
+
+books: listado de libros obtenidos.
+
+loading: indica si la data está cargando.
+
+error: mensaje en caso de error.
+
+El componente muestra:
+
+Un mensaje de carga mientras se obtiene la información.
+
+Un mensaje de error si ocurre un problema.
+
+Una lista de libros con su título y el primer autor disponible cuando la carga es exitosa.
+
+Cómo ejecutar el proyecto
+
+Clonar el repositorio:
+
+git clone <URL-del-repositorio>
+
+
+Ingresar al directorio del proyecto:
+
+cd nxt-pract
+
+
+Instalar las dependencias:
+
+npm install
+
+
+Ejecutar en modo desarrollo:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Abrir en el navegador:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+http://localhost:3000
 
-## Learn More
+Deploy en Vercel
 
-To learn more about Next.js, take a look at the following resources:
+Para desplegar el proyecto:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Subir el repositorio a GitHub.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Ingresar a: https://vercel.com
 
-## Deploy on Vercel
+Importar el repositorio desde GitHub.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Vercel detectará automáticamente que es un proyecto Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hacer clic en Deploy.
+
+Notas adicionales
+
+Este proyecto está orientado a prácticas básicas de consumo de API y uso de TypeScript.
+
+No incluye estilos avanzados para mantener el enfoque en la lógica y organización del código.
+
+Autor
+
+Dilan Lionel Gutiérrez
